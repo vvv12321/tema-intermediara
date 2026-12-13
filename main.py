@@ -58,14 +58,38 @@ class Employee:
 
 
 
-class Manager:
+class Manager(Employee):
     mgr_count=0
+    def __init__ (self,name,salary,task,position,department):
+        super().__init__(name,salary)
+        #self.name=name
+        #self.salary=salary
+        self.task=task
+        self.position=position
+        self.department=department
+        Manager.mgr_count+=1
 
+
+    def __del__ (self):
+            Manager.mgr_count -=1
+
+    def display_employee(self):
+        print("Nume:",self.name)
+
+    
 
 
 
 
 
 emp1=Employee("Alin","5000")
+man1=Manager("nume","1234","sefeste","sef","toate")
+man1.display_employee()
+man1.update_salary("4312")
+man1.modify_task("sefeste","inceput")
+#man1.modify_task("sefeste","sfarsit")
+#man1.display_task("sefeste")
+emp1.display_employee()
 
-
+print(emp1.empCount)
+print(man1.mgr_count)
