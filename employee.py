@@ -84,7 +84,7 @@ class Manager(Employee):
 
 
 emp1=Employee("Alin","5000")
-man1=Manager("Andrei","1234","task1","dev","49_nume_echipa")
+man1=Manager("Andrei","1234","task1","dev","49_Vinereanu_Stoenescu")
 man1.display_employee()
 ##man1.update_salary("4312")
 ##man1.modify_task("task1","new")
