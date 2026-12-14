@@ -8,13 +8,13 @@
 
 class Employee:
     """Common base class for all employees"""
-    empCount = 0
+    emp_count = 0
 
     def __init__(self, name, salary):
         self.name = name
         self.salary = salary
         self.tasks = {} # dict with task_name:status
-        Employee.empCount += 1
+        Employee.emp_count += 1
 
     def display_emp_count(self):
         "Displays the number of employees"
@@ -24,7 +24,7 @@ class Employee:
         print("Name : ", self.name, ", Salary: ", self.salary)
 
     def __del__ (self):
-        Employee.empCount -=1
+        Employee.emp_count -=1
 
 
     def update_salary(self, new_salary):
@@ -64,7 +64,7 @@ class Manager(Employee):
         super().__init__(name,salary)
         #self.name=name
         #self.salary=salary
-        self.task=task
+        self.modify_task(task)
         self.position=position
         self.department=department
         Manager.mgr_count+=1
@@ -72,6 +72,7 @@ class Manager(Employee):
 
     def __del__ (self):
             Manager.mgr_count -=1
+            super().__del__()
 
     def display_employee(self):
         print("Nume:",self.name)
@@ -83,13 +84,14 @@ class Manager(Employee):
 
 
 emp1=Employee("Alin","5000")
-man1=Manager("nume","1234","sefeste","sef","toate")
+man1=Manager("Andrei","1234","task1","dev","49_nume_echipa")
 man1.display_employee()
-man1.update_salary("4312")
-man1.modify_task("sefeste","inceput")
-#man1.modify_task("sefeste","sfarsit")
-#man1.display_task("sefeste")
+##man1.update_salary("4312")
+##man1.modify_task("task1","new")
+
 emp1.display_employee()
 
-print(emp1.empCount)
-print(man1.mgr_count)
+emp1.display_emp_count()
+man1.display_emp_count()
+
+##print(Manager.mgr_count)
